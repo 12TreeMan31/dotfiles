@@ -19,7 +19,9 @@ require("nvim-tree").setup()
 
 -- vim.cmd("colorscheme kanagawa-wave")
 vim.cmd("colorscheme oxocarbon")
+
 vim.lsp.enable({
 	"rust_analyzer",
 	"clangd",
+    "nixd",
 })

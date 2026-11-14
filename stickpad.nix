@@ -1,4 +1,10 @@
-{config, pkgs, lib, ...}: {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
   desktop.focused = {
     background = "#880580";
     border = "#880580";

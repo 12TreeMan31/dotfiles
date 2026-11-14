@@ -7,9 +7,7 @@ let
 
   cfg = config.dotfiles;
 
-  link = name:
-    config.lib.file.mkOutOfStoreSymlink
-      "${cfg.root}/${name}";
+  link = name: config.lib.file.mkOutOfStoreSymlink "${cfg.root}/${name}";
 
   linkFile = name: {
     "${name}".source = link name;
@@ -22,13 +20,9 @@ let
     };
   };
 
-  links = lib.foldl'
-    (acc: attrs: acc // attrs)
-    {}
-    (
-      map linkFile cfg.confFiles
-      ++ map linkDir cfg.confDirs
-    );
+  links = lib.foldl' (acc: attrs: acc // attrs) { } (
+    map linkFile cfg.confFiles ++ map linkDir cfg.confDirs
+  );
 in
 {
   options.dotfiles = {
@@ -40,17 +34,16 @@ in
 
     confFiles = mkOption {
       type = types.listOf types.str;
-      default = [];
+      default = [ ];
       description = "Individual configuration files to link.";
     };
 
     confDirs = mkOption {
       type = types.listOf types.str;
-      default = [];
+      default = [ ];
       description = "Configuration directories to link recursively.";
     };
   };
 
   config.xdg.configFile = links;
 }
-

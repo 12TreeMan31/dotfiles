@@ -1,6 +1,8 @@
 [filechooser]
 cmd=/home/treeman/.config/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
 default_dir=$HOME
+
+env=PATH=/home/treeman/.nix-profile/bin:/usr/local/bin:/usr/bin:/bin
 env=TERMCMD='kitty --class yazi-xdg'
 
 open_mode=suggested

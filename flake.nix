@@ -7,43 +7,46 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }: let
-    pkgs = nixpkgs.legacyPackages.x86_64-linux;
-    in {
+  outputs =
+    { nixpkgs, home-manager, ... }:
+    let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in
+    {
       homeConfigurations = {
-	archwood = home-manager.lib.homeManagerConfiguration {
-	  inherit pkgs;	
-	  
-	  modules = [
-	    ./archwood.nix
-	    ./desktop.nix
-	    ./modules/dotfiles.nix
-	  ];
-	};
+        archwood = home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+
+          modules = [
+            ./archwood.nix
+            ./desktop.nix
+            ./modules/dotfiles.nix
+          ];
+        };
 
         stickpad = home-manager.lib.homeManagerConfiguration {
-	  inherit pkgs;	
-	  
-	  modules = [
-	    ./stickpad.nix
-	    ./desktop.nix
-	    ./email.nix
-	    ./music.nix
-	    ./modules/dotfiles.nix
-	  ];
-	};
+          inherit pkgs;
 
-	treepad =  home-manager.lib.homeManagerConfiguration {
-	  inherit pkgs;	
-	  
-	  modules = [
-	    ./treepad.nix
-	    ./desktop.nix
-	    ./email.nix
-	    ./music.nix
-	    ./modules/dotfiles.nix
-	  ];
-	};
+          modules = [
+            ./stickpad.nix
+            ./desktop.nix
+            ./email.nix
+            ./music.nix
+            ./modules/dotfiles.nix
+          ];
+        };
+
+        treepad = home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+
+          modules = [
+            ./treepad.nix
+            ./desktop.nix
+            ./email.nix
+            ./music.nix
+            ./modules/dotfiles.nix
+          ];
+        };
       };
     };
 }

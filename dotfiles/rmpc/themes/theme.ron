@@ -164,7 +164,7 @@
         ],
     ),
     components: {
-        "state": Pane(Property(
+        "state2": Pane(Property(
             content: [
                 (kind: Property(Status(StateV2(
                     playing_label: "  ",
@@ -174,6 +174,13 @@
                     paused_style: (fg: "yellow", modifiers: "Bold"),
                     stopped_style: (fg: "red", modifiers: "Bold"),
                 ))), style: (fg: "yellow", modifiers: "Bold")),
+            ], align: Left,
+        )),
+        "state": Pane(Property(
+            content: [
+                (kind: Text("["), style: (fg: "yellow", modifiers: "Bold")),
+                (kind: Property(Status(StateV2())), style: (fg: "yellow", modifiers: "Bold")),
+                (kind: Text("]"), style: (fg: "yellow", modifiers: "Bold")),
             ], align: Left,
         )),
         "title": Pane(Property(
@@ -289,7 +296,7 @@
         "progress_bar": Split(
             direction: Horizontal,
             panes: [
-                (size: "3", pane: Component("state")),
+                (size: "3", pane: Component("state2")),
                 (size: "100%", pane: Pane(ProgressBar)),
                 (size: "1", pane: Pane(Empty())),
                 (size: "12", pane: Component("elapsed")),
