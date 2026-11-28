@@ -30,8 +30,8 @@
           modules = [
             ./stickpad.nix
             ./desktop.nix
-            ./email.nix
-            ./music.nix
+            ./modules/email.nix
+            ./modules/music.nix
             ./modules/dotfiles.nix
           ];
         };
@@ -42,8 +42,8 @@
           modules = [
             ./treepad.nix
             ./desktop.nix
-            ./email.nix
-            ./music.nix
+            ./modules/email.nix
+            ./modules/music.nix
             ./modules/dotfiles.nix
           ];
         };

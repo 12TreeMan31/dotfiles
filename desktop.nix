@@ -64,7 +64,7 @@ in
     ];
 
     systemd.user.packages = [
-      # For some reason a nomral install will not give us access to the service
+      # For some reason a normal install will not give us access to the service
       pkgs.xdg-desktop-portal-termfilechooser
     ];
 
@@ -102,7 +102,7 @@ in
               "exec slurp | grim -g - - | tee ~/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy";
             "${mod}+Shift+n" = "exec awww img $(sid-bg)";
             "${mod}+Shift+e" =
-              "exec swaynag -t warning -y overlay -m 'Do you want to exit sway?' -b 'Yes' 'swaymsg exit'";
+              "exec printf 'Exit Sway\\nCancel\\n' | tofi --prompt-text 'Are you sure? ' | grep -qx 'Exit Sway' && swaymsg exit";
             "${mod}+Shift+q" = "exec kitty --single-instance --class yazi-xdg impala";
             "${mod}+Shift+m" = "exec kitty --single-instance --class yazi-xdg bluetui";
             "${mod}+Shift+w" = "exec kitty --single-instance --class yazi-xdg wiremix";
@@ -137,6 +137,8 @@ in
 
       config.common = {
         default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
         "org.freedesktop.impl.portal.FileChooser" = [
           "termfilechooser"
         ];

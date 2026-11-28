@@ -1,0 +1,2 @@
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", RUN+="/bin/bash -c '/home/treeman/.config/home-manager/scripts/device_notifications.sh usb_connect %k'"
+ACTION=="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", RUN+="/bin/bash -c '/home/treeman/.config/home-manager/scripts/device_notifications.sh usb_disconnect %k'"

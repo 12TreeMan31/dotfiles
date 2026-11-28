@@ -13,9 +13,38 @@ vim.pack.add{
 
     { src = 'https://github.com/nyoom-engineering/oxocarbon.nvim' },
     { src = 'https://github.com/rebelot/kanagawa.nvim' },
+    { src = 'https://github.com/saghen/blink.lib' },
+    { src = 'https://github.com/saghen/blink.cmp' },
 }
 
 require("nvim-tree").setup()
+
+require("blink.cmp").setup({
+    keymap = {
+        preset = "default",
+    },
+
+    appearance = {
+        nerd_font_variant = "mono",
+    },
+
+    sources = {
+        default = { "lsp", "path", "snippets", "buffer" },
+    },
+
+    completion = {
+        documentation = {
+            auto_show = true,
+        },
+    },
+
+    fuzzy = {
+        implementation = "prefer_rust",
+    },
+})
+
+require("blink.cmp").build():wait()
+
 
 -- vim.cmd("colorscheme kanagawa-wave")
 vim.cmd("colorscheme oxocarbon")
