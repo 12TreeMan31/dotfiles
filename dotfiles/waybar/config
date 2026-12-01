@@ -5,9 +5,9 @@
     "spacing": 0,
 
     "modules-left": [
-	"sway/mode",
+	    "sway/mode",
         "sway/workspaces",
-	"custom/padding",
+	    "custom/padding",
         "mpd"
     ],
     "modules-center": [
@@ -16,15 +16,15 @@
     "modules-right": [
         "tray",
         "custom/padding2",
-	"network",
-	"pulseaudio",
+	    "network",
+	    "pulseaudio",
         "temperature",
         "battery"
     ],
 
     "custom/host": {
-	"format": " treeman@{text}",
-	"exec": "cat /etc/hostname"
+	    "format": " treeman@{text}",
+	    "exec": "cat /etc/hostname"
     },
     "sway/workspaces": {
         "disable-scroll": true,
@@ -33,6 +33,7 @@
     "sway/mode": {
         "format": "{}"
     },
+
     "custom/padding": {
 	    "format": " ",
 	    "tooltip": false
@@ -41,11 +42,13 @@
 	    "format": " ",
 	    "tooltip": false
     },
+
     "mpd": {
-	"format": "{artist} - {title}",
-	"format-stopped": "",
+    	"format": "{artist} - {title}",
+	    "format-stopped": "",
+        "format-disconnected": "",
         "artist-len": 10,
-	"tooltip": false,
+	    "tooltip": false,
         "on-click": "mpc toggle"
     },
 

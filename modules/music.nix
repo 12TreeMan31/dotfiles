@@ -12,7 +12,7 @@
   ];
 
   home.file = {
-    "Music/music-sync.sh".source = scripts/music-sync.sh;
+    "Music/music-sync.sh".source = ../scripts/music-sync.sh;
   };
 
   dotfiles.confDirs = [

@@ -102,9 +102,10 @@ in
               "exec slurp | grim -g - - | tee ~/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy";
             "${mod}+Shift+n" = "exec awww img $(sid-bg)";
             "${mod}+Shift+e" =
-              "exec printf 'Exit Sway\\nCancel\\n' | tofi --prompt-text 'Are you sure? ' | grep -qx 'Exit Sway' && swaymsg exit";
+              "exec printf 'Yes\\nCancel\\n' | tofi --prompt-text ' Exit sway? ' | grep -qx 'Yes' && swaymsg exit";
+            "${mod}+Shift+m" = "exec passmanager";
             "${mod}+Shift+q" = "exec kitty --single-instance --class yazi-xdg impala";
-            "${mod}+Shift+m" = "exec kitty --single-instance --class yazi-xdg bluetui";
+            "${mod}+Shift+b" = "exec kitty --single-instance --class yazi-xdg bluetui";
             "${mod}+Shift+w" = "exec kitty --single-instance --class yazi-xdg wiremix";
             "${mod}+Shift+s" = "exec kitty --single-instance --class yazi-xdg rmpc";
           };
@@ -117,6 +118,8 @@ in
       extraConfig = "
         swaybg_command -
         for_window [app_id=\"yazi-xdg\"] floating enable, resize set 1200 600
+        # Window created by passmanager.sh
+        for_window [class=\"Pinentry-gtk\"] floating enable
     ";
     };
 
@@ -156,17 +159,9 @@ in
         "application/pdf" = [ "mupdf.desktop" ];
         "application/epub" = [ "mupdf.desktop" ];
 
-        "image/png" = [ "imv.desktop" ];
-        "image/jpeg" = [ "imv.desktop" ];
-        "image/gif" = [ "imv.desktop" ];
-        "image/webp" = [ "imv.desktop" ];
-        "image/bmp" = [ "imv.desktop" ];
-
-        "video/mp4" = [ "mpv.desktop" ];
-        "video/webm" = [ "mpv.desktop" ];
-        "video/mkv" = [ "mpv.desktop" ];
-
-        "text/plain" = [ "nvim.desktop" ];
+        "image/*" = [ "imv.desktop" ];
+        "video/*" = [ "mpv.desktop" ];
+        "text/*" = [ "nvim.desktop" ];
       };
     };
 
