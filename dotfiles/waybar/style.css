@@ -157,7 +157,6 @@
     border-top: 1px solid;
     animation: rainbow-color2 10s linear infinite;
 }
-
 #mpd.paused {
     font-style: italic;
     color: @tarnished;
@@ -182,6 +181,14 @@
 #battery {
     color: @battery;
     border-top: 1px solid @battery;
+}
+
+#custom-vpn {
+    padding-right: 10px;
+}
+#custom-vpn.offline {
+    font-style: italic;
+    color: @tarnished;
 }
 
 #tray {

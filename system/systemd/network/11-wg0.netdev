@@ -1,0 +1,14 @@
+[NetDev]
+Name=wg0
+Kind=wireguard
+Description=wireguard tunnel
+
+[WireGuard]
+PrivateKey = @network.wireguard.private.wg0
+RouteTable=main
+
+[WireGuardPeer]
+PublicKey=@network.wireguard.public.wg0
+PresharedKey = @network.wireguard.psk.wg0
+AllowedIPs=10.0.2.0/24, 10.0.1.0/24
+Endpoint=example.com:51820

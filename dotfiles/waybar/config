@@ -15,6 +15,7 @@
     ],
     "modules-right": [
         "tray",
+        "custom/vpn",
         "custom/padding2",
 	    "network",
 	    "pulseaudio",
@@ -73,6 +74,18 @@
         "icon-size": 16,
         "spacing": 5,
         "tooltip": false
+    },
+
+    "custom/vpn": {
+        "exec": "~/.config/waybar/vpn.sh",
+        "format": "{icon}",
+        "format-icons": {
+            "online": "",
+            "offline": ""
+        },
+        "return-type": "json",
+        "tooltip": false,
+        "interval": 5
     },
     "network": {
         "format-ethernet": "{ipaddr}/{cidr}",
