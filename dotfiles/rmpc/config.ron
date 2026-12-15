@@ -148,7 +148,7 @@
             pane: Split(size: "100%", direction: Horizontal, panes: [
                 (size: "40%", pane: Pane(AlbumArt)),
                 (size: "100%", pane: Split(direction: Vertical, panes: [
-                    (size: "1", pane: Pane(QueueHeader())),
+                    (size: "2", pane: Pane(QueueHeader()), borders: "BOTTOM", border_symbols: Plain),
                     (size: "100%", pane: Pane(Queue))
                 ])),
             ])

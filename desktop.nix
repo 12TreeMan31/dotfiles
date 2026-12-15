@@ -117,7 +117,7 @@ in
       };
       extraConfig = "
         swaybg_command -
-        for_window [app_id=\"yazi-xdg\"] floating enable, resize set 1200 600
+        for_window [app_id=\"yazi-xdg\"] floating enable, resize set 1200 640
         # Window created by passmanager.sh
         for_window [class=\"Pinentry-gtk\"] floating enable
     ";

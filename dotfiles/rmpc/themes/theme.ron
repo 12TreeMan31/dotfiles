@@ -34,7 +34,7 @@
         trace: (fg: "magenta", bg: "black"),
     ),
     progress_bar: (
-        symbols: ["█", "█", "█", " ", "█"],
+        symbols: ["◥", "█", "◣", " ", "◣"],
         track_style: None,
         elapsed_style: (fg: "blue"),
         thumb_style: (fg: "blue"),
@@ -69,7 +69,22 @@
             default: (kind: Property(Filename))
         ),
     ],
+    song_table_album_separator: None,
     song_table_format: [
+        (
+            prop: (kind: Property(Position),
+                default: (kind: Text(""))
+            ),
+            label_prop: (kind: Text("#")),
+            width: "3",
+        ),
+        (
+            prop: (kind: Sticker("like"),
+                default: (kind: Text(""))
+            ),
+            label_prop: (kind: Text("")),
+            width: "1",
+        ),
         (
             prop: (kind: Property(Artist),
                 default: (kind: Text("Unknown"))

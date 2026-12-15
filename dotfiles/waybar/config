@@ -50,7 +50,7 @@
         "format-disconnected": "",
         "artist-len": 10,
 	    "tooltip": false,
-        "on-click": "mpc toggle"
+        "on-click": "rmpc togglepause"
     },
 
     "clock": {

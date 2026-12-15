@@ -6,7 +6,6 @@
 }:
 {
   home.packages = with pkgs; [
-    mpc
     rmpc
     unison
   ];
@@ -27,8 +26,8 @@
     dataDir = "${config.xdg.cacheHome}/mpd";
 
     extraConfig = ''
-      state_file "${config.xdg.stateHome}/mpd/state"
-      sticker_file "${config.xdg.cacheHome}/mpd/sticker.sql"
+      state_file "${config.xdg.configHome}/mpd/state"
+      sticker_file "${config.xdg.configHome}/mpd/sticker.sql"
     '';
 
     network.startWhenNeeded = true;
