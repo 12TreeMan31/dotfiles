@@ -79,9 +79,14 @@
             width: "3",
         ),
         (
-            prop: (kind: Sticker("like"),
-                default: (kind: Text(""))
-            ),
+            prop: (kind: Transform(Replace(
+                content: (kind: Sticker("like")),
+                replacements: [
+                    (match: "0", replace: (kind: Text(""))),
+                    (match: "1", replace: (kind: Text(""))),
+                    (match: "2", replace: (kind: Text(""))),
+                ],
+            ))),
             label_prop: (kind: Text("")),
             width: "1",
         ),

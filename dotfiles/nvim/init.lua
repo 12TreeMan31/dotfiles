@@ -9,15 +9,18 @@ vim.pack.add{
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
     { src = 'https://github.com/lewis6991/gitsigns.nvim' },
     { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
-    { src = 'https://github.com/nvim-tree/nvim-tree.lua' },
+    { src = 'https://github.com/nvim-mini/mini.files'},
 
     { src = 'https://github.com/nyoom-engineering/oxocarbon.nvim' },
     { src = 'https://github.com/rebelot/kanagawa.nvim' },
     { src = 'https://github.com/saghen/blink.lib' },
     { src = 'https://github.com/saghen/blink.cmp' },
 }
-
-require("nvim-tree").setup()
+require('mini.files').setup({
+    windows = {
+        preview = true,
+    },
+})
 
 require("blink.cmp").setup({
     keymap = {

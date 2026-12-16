@@ -14,11 +14,16 @@ You may also notice that sway does not control things like volume and brightness
 ## Running
 **Note**: Not everything is installed with nix, mainly fonts which is through pacman. Dotfiles are also simlinked outside of the nix store, and may cause issues on other systems idk.
 
-I have multiple computers all with slightly different configureations, but my main config is on `stickpad`. In order to apply its configuration run:
+Once you have nix running on your system you can then run my config with:
+```bash
+nix run github:nix-community/home-manager -- switch --flake .#stickpad
+```
 
+I have multiple computers all with slightly different configureations, but my main config is on `stickpad`. In order to apply its configuration run:
 ```bash
 home-manager switch --flake .#stickpad
 ```
+
 You can also check out the makefile for other commands I use.
 
 ## Screenshots

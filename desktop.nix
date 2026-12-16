@@ -75,6 +75,9 @@ in
 
     wayland.windowManager.sway = {
       enable = true;
+      # We do this because of EGL errors on nvidia gpus and moonlight also doesnt work.
+      # Install sway via pacman
+      package = null;
       wrapperFeatures.gtk = true;
       systemd.enable = true;
       config = {
@@ -177,14 +180,17 @@ in
     programs.kitty = {
       enable = true;
       shellIntegration.enableBashIntegration = true;
+      enableGitIntegration = true;
+      keybindings = { };
       font = {
         package = pkgs.fira-code;
         name = "Fira Code Regular";
       };
       extraConfig = "
-      font_features FireCode-Regular +cv27 +ss08
-      background_opacity 0.75
-      scrollback_lines 1000
+        clear_all_shortcuts yes
+        font_features FireCode-Regular +cv27 +ss08
+        background_opacity 0.75
+        scrollback_lines 1000
     ";
     };
 
