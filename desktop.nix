@@ -50,11 +50,9 @@ in
       imv # image viewer
       mpv # video player
       mako # notifications
-      kitty # term
       tofi # dmenu
       waybar # bar
       yazi # filepicker
-      awww # desktop background
       mupdf # pdf viewer
       bluetui # bluetooth
       impala # wifi
@@ -76,7 +74,7 @@ in
     wayland.windowManager.sway = {
       enable = true;
       # We do this because of EGL errors on nvidia gpus and moonlight also doesnt work.
-      # Install sway via pacman
+      # Install sway via pacman (and xwayland)
       package = null;
       wrapperFeatures.gtk = true;
       systemd.enable = true;
@@ -99,10 +97,9 @@ in
             mod = config.wayland.windowManager.sway.config.modifier;
           in
           lib.mkOptionDefault {
-            "${mod}+p" = "exec slurp | grim -g - - | tee ~/tmp/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy";
+            "${mod}+p" = "exec ~/.config/home-manager/scripts/screenshot.sh";
             "${mod}+q" = "kill";
-            "${mod}+SHIFT+p" =
-              "exec slurp | grim -g - - | tee ~/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy";
+            "${mod}+SHIFT+p" = "exec ~/.config/home-manager/scripts/screenshot.sh save";
             "${mod}+Shift+n" = "exec awww img $(sid-bg)";
             "${mod}+Shift+e" =
               "exec printf 'Yes\\nCancel\\n' | tofi --prompt-text ' Exit sway? ' | grep -qx 'Yes' && swaymsg exit";
@@ -112,11 +109,6 @@ in
             "${mod}+Shift+w" = "exec kitty --single-instance --class yazi-xdg wiremix";
             "${mod}+Shift+s" = "exec kitty --single-instance --class yazi-xdg rmpc";
           };
-        input = {
-          "*" = {
-            scroll_method = "two_finger";
-          };
-        };
       };
       extraConfig = "
         swaybg_command -
@@ -126,45 +118,45 @@ in
     ";
     };
 
-    xdg.userDirs = {
-      enable = true;
-      documents = "2-Documents";
-      projects = "1-Projects";
-      music = "/home/treeman/Music";
-    };
-
-    xdg.portal = {
-      enable = true;
-      extraPortals = with pkgs; [
-        xdg-desktop-portal-wlr
-        xdg-desktop-portal-gtk
-        xdg-desktop-portal-termfilechooser
-      ];
-
-      config.common = {
-        default = [ "gtk" ];
-        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
-        "org.freedesktop.impl.portal.FileChooser" = [
-          "termfilechooser"
-        ];
+    xdg = {
+      userDirs = {
+        enable = true;
+        documents = "2-Documents";
+        projects = "1-Projects";
+        music = "/home/treeman/Music";
       };
-    };
 
-    xdg.mimeApps = {
-      enable = true;
+      portal = {
+        enable = true;
+        extraPortals = with pkgs; [
+          xdg-desktop-portal-wlr
+          xdg-desktop-portal-gtk
+          xdg-desktop-portal-termfilechooser
+        ];
+        config.common = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "termfilechooser"
+          ];
+        };
+      };
 
-      defaultApplications = {
-        "text/html" = [ "librewolf.desktop" ];
-        "x-scheme-handler/http" = [ "librewolf.desktop" ];
-        "x-scheme-handler/https" = [ "librewolf.desktop" ];
+      mimeApps = {
+        enable = true;
+        defaultApplications = {
+          "text/html" = [ "librewolf.desktop" ];
+          "x-scheme-handler/http" = [ "librewolf.desktop" ];
+          "x-scheme-handler/https" = [ "librewolf.desktop" ];
 
-        "application/pdf" = [ "mupdf.desktop" ];
-        "application/epub" = [ "mupdf.desktop" ];
+          "application/pdf" = [ "mupdf.desktop" ];
+          "application/epub" = [ "mupdf.desktop" ];
 
-        "image/*" = [ "imv.desktop" ];
-        "video/*" = [ "mpv.desktop" ];
-        "text/*" = [ "nvim.desktop" ];
+          "image/*" = [ "imv.desktop" ];
+          "video/*" = [ "mpv.desktop" ];
+          "text/*" = [ "nvim.desktop" ];
+        };
       };
     };
 
@@ -181,7 +173,6 @@ in
       enable = true;
       shellIntegration.enableBashIntegration = true;
       enableGitIntegration = true;
-      keybindings = { };
       font = {
         package = pkgs.fira-code;
         name = "Fira Code Regular";
@@ -191,17 +182,21 @@ in
         font_features FireCode-Regular +cv27 +ss08
         background_opacity 0.75
         scrollback_lines 1000
+        map ctrl+shift+c copy_to_clipboard
+        map ctrl+shift+v paste_from_clipboard
     ";
     };
 
-    services.awww = {
-      enable = true;
-    };
+    services = {
+      awww = {
+        enable = true;
+      };
 
-    services.gammastep = {
-      enable = true;
-      longitude = -81.0;
-      latitude = 41.0;
+      gammastep = {
+        enable = true;
+        longitude = -81.0;
+        latitude = 41.0;
+      };
     };
 
     dotfiles.confDirs = [
