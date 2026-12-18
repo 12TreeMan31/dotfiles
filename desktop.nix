@@ -214,7 +214,7 @@ in
       TERM = "xterm-256color";
       EDITOR = "nvim";
       # We need this in order to get yazi to work at the filepicker
-      PATH = "/home/treeman/.nix-profile/bin:/usr/local/bin:/usr/bin";
+      PATH = "/home/treeman/.nix-profile/bin:/usr/local/bin:/usr/bin:/home/treeman/.cargo/bin";
     };
 
     # Let Home Manager install and manage itself.
